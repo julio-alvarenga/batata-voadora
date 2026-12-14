@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Batata Voadora — Planejador de Viagens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container hero-content">
+        <div class="hero-badge">Planejador de Viagens</div>
+        <h1>Organize suas próximas viagens em um só lugar</h1>
+        <p class="hero-subtitle">
+          Cadastre destinos, controle datas, estime orçamentos e guarde dicas essenciais para viajar com tranquilidade.
+        </p>
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Viagens planejadas</span>
+            <strong class="stat-value" id="stat-total">—</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Países</span>
+            <strong class="stat-value" id="stat-countries">—</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Orçamento total estimado</span>
+            <strong class="stat-value" id="stat-budget">—</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-layout">
+      <section class="card form-section">
+        <h2>Nova viagem</h2>
+        <p class="section-desc">Adicione um destino ao seu roteiro compartilhado.</p>
+        <form id="trip-form" class="trip-form">
+          <div class="form-row">
+            <label>
+              Destino *
+              <input type="text" name="destination" placeholder="Ex: Bariloche" required />
+            </label>
+            <label>
+              País *
+              <input type="text" name="country" placeholder="Ex: Argentina" required />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Categoria
+              <select name="category">
+                <option value="Lazer">Lazer</option>
+                <option value="Praia & Natureza">Praia & Natureza</option>
+                <option value="Cultura & Gastronomia">Cultura & Gastronomia</option>
+                <option value="Urbano & Tecnologia">Urbano & Tecnologia</option>
+                <option value="Aventura">Aventura</option>
+                <option value="Trabalho">Trabalho</option>
+              </select>
+            </label>
+            <label>
+              Orçamento (R$)
+              <input type="number" name="budget_brl" min="0" step="0.01" placeholder="Ex: 4500.00" />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Data de ida *
+              <input type="date" name="start_date" required />
+            </label>
+            <label>
+              Data de volta *
+              <input type="date" name="end_date" required />
+            </label>
+          </div>
+
+          <label>
+            Roteiro, documentos e dicas
+            <textarea
+              name="notes"
+              rows="3"
+              placeholder="Ex: Passaporte válido, seguro viagem, passeios imperdíveis..."
+            ></textarea>
+          </label>
+
+          <button type="submit" id="submit-btn" class="btn-primary">
+            Salvar viagem
+          </button>
+          <p id="form-feedback" class="feedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="list-section">
+        <div class="list-header">
+          <div>
+            <h2>Roteiros cadastrados</h2>
+            <p class="section-desc">Dados sincronizados em tempo real com o Supabase.</p>
+          </div>
+          <div class="filter-bar">
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Buscar destino ou país..."
+              aria-label="Buscar destino ou país"
+            />
+          </div>
+        </div>
+
+        <div id="trips-container" class="trips-grid">
+          <div class="empty-state">Carregando roteiros...</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Batata Voadora Viagens • Conectado ao Supabase &amp; Vercel</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
